@@ -22,15 +22,27 @@ def bulk_insert_nodes(client: Client, nodes: list[dict]) -> int:
     return len(result.data)
 
 
-def fetch_nodes_pending_embedding(client: Client, category: str) -> list[dict]:
-    """Retorna nodos de la categoría dada que aún no tienen embedding."""
-    result = (
+def fetch_nodes_pending_embedding(
+    client: Client,
+    category: str | None = None,
+    categories: list[str] | None = None,
+) -> list[dict]:
+    """
+    Retorna nodos sin embedding.
+    - category:   filtra por una categoria exacta
+    - categories: filtra por lista de categorias (OR)
+    - sin args:   retorna todos los nodos sin embedding
+    """
+    q = (
         client.table("knowledge_nodes")
         .select("id, document_title, content, metadata")
-        .eq("category", category)
         .is_("embedding", "null")
-        .execute()
     )
+    if category:
+        q = q.eq("category", category)
+    elif categories:
+        q = q.in_("category", categories)
+    result = q.execute()
     return result.data
 
 
