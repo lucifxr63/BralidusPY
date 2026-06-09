@@ -1,0 +1,16 @@
+# Core
+supabase==2.10.0
+python-dotenv==1.0.1
+
+# HTTP + Resilience
+requests==2.32.3
+tenacity==9.0.0
+
+# Embeddings
+openai>=1.30.0
+
+# Financial data — Fase 1
+yfinance==0.2.54
+
+# Financial data — Fase 2 (heavy, install on demand)
+# openbb==4.3.3
